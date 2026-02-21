@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="牛楷 - 个人简历 | Niu Kai - Resume">
+    <title data-cn="牛楷 - 个人简历" data-en="Niu Kai - Resume">牛楷 - 个人简历</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        // EmailJS用户ID（公钥）
+        emailjs.init('_jK91U-fwVsEbboZF');
+    </script>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="nav-bar" id="navBar">
+        <nav class="nav-container">
+            <div class="nav-logo">
+                <a href="#home" class="logo-link" data-cn="个人简历" data-en="Resume">个人简历</a>
+            </div>
+            <div class="nav-links">
+                <a href="#about" class="nav-link" data-cn="关于我" data-en="About">关于我</a>
+                <a href="#skills" class="nav-link" data-cn="核心技能" data-en="Skills">核心技能</a>
+                <a href="#projects" class="nav-link" data-cn="项目经历" data-en="Projects">项目经历</a>
+                <a href="#experience" class="nav-link" data-cn="工作经历" data-en="Experience">工作经历</a>
+                <a href="#education" class="nav-link" data-cn="教育背景" data-en="Education">教育背景</a>
+                <a href="#contact" class="nav-link" data-cn="联系方式" data-en="Contact">联系方式</a>
+            </div>
+            <div class="lang-switcher">
+                <button class="lang-btn active" data-lang="cn">中文</button>
+                <button class="lang-btn" data-lang="en">English</button>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-lang-switcher">
+                <button class="lang-btn active" data-lang="cn">中文</button>
+                <button class="lang-btn" data-lang="en">English</button>
+            </div>
+            <a href="#about" class="mobile-nav-link" data-cn="关于我" data-en="About">关于我</a>
+            <a href="#skills" class="mobile-nav-link" data-cn="核心技能" data-en="Skills">核心技能</a>
+            <a href="#projects" class="mobile-nav-link" data-cn="项目经历" data-en="Projects">项目经历</a>
+            <a href="#experience" class="mobile-nav-link" data-cn="工作经历" data-en="Experience">工作经历</a>
+            <a href="#education" class="mobile-nav-link" data-cn="教育背景" data-en="Education">教育背景</a>
+            <a href="#contact" class="mobile-nav-link" data-cn="联系方式" data-en="Contact">联系方式</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-container">
+            <div class="hero-inner">
+                <div class="hero-content">
+                    <h1 class="hero-name">
+                        <span data-cn="你好，我是" data-en="Hi, I'm">你好，我是</span>
+                        <span class="name-gradient" data-cn="牛楷" data-en="Niu Kai">牛楷</span>
+                    </h1>
+                    <h2 class="hero-title" data-cn="翻译与口译 · 多语言与技术背景" data-en="Translation & Interpreting · Multilingual & Technical Background">翻译与口译 · 多语言与技术背景</h2>
+                    <p class="hero-desc" data-cn="拥有强大的翻译和口译背景，深耕英语教研与多语言沟通。具备技术实践与AI应用经验，致力于解决复杂问题、创造用户价值。" data-en="Strong background in translation and interpreting, with deep experience in English teaching and multilingual communication. Technical and AI application experience, committed to solving complex problems and creating user value.">拥有强大的翻译和口译背景，深耕英语教研与多语言沟通。具备技术实践与AI应用经验，致力于解决复杂问题、创造用户价值。</p>
+                    <div class="hero-info">
+                        <div class="info-item">
+                            <i class="fas fa-phone"></i>
+                            <span class="info-value copyable" data-copy="15895234178">15895234178</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <span class="info-value copyable" data-copy="niukai@ruc.edu.cn">niukai@ruc.edu.cn</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span class="info-value" data-cn="北京，中国" data-en="Beijing, China">北京，中国</span>
+                        </div>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary" data-cn="联系我" data-en="Contact Me">联系我</a>
+                        <a href="#projects" class="btn btn-outline" data-cn="查看项目" data-en="View Projects">查看项目</a>
+                    </div>
+                </div>
+                <div class="hero-photo">
+                    <img src="images/photo.png" alt="牛楷 Niu Kai" class="hero-photo-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast提示 -->
+    <div class="toast" id="toast"></div>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title" data-cn="关于我" data-en="About Me">关于我</h2>
+            <p class="section-desc" data-cn="结果导向，拥有技术背景与AI应用实践经验，擅长翻译、口译与多语言协作。" data-en="Results-driven, with technical background and AI application experience, strong in translation, interpreting, and multilingual collaboration.">结果导向，拥有技术背景与AI应用实践经验，擅长翻译、口译与多语言协作。</p>
+            
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon blue">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="about-card-title" data-cn="技术技能" data-en="Technical Skills">技术技能</h3>
+                    <p class="about-card-desc" data-cn="Python, SQL, 机器学习, 深度学习, 模型评测" data-en="Python, SQL, Machine Learning, Deep Learning, Model Evaluation">Python, SQL, 机器学习, 深度学习, 模型评测</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon indigo">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="about-card-title" data-cn="产品管理" data-en="Product Management">产品管理</h3>
+                    <p class="about-card-desc" data-cn="用户研究, PRD撰写, 敏捷方法论, 竞品分析" data-en="User Research, PRD Writing, Agile Methodology, Competitive Analysis">用户研究, PRD撰写, 敏捷方法论, 竞品分析</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon green">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="about-card-title" data-cn="AI专长" data-en="AI Expertise">AI专长</h3>
+                    <p class="about-card-desc" data-cn="NLP, 语音合成, 模型优化, 数据准备" data-en="NLP, Speech Synthesis, Model Optimization, Data Preparation">NLP, 语音合成, 模型优化, 数据准备</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon purple">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="about-card-title" data-cn="软技能" data-en="Soft Skills">软技能</h3>
+                    <p class="about-card-desc" data-cn="沟通协作, 问题解决, 跨文化沟通, 多语言能力" data-en="Communication, Collaboration, Problem-Solving, Cross-cultural Communication">沟通协作, 问题解决, 跨文化沟通, 多语言能力</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section section-gray" id="skills">
+        <div class="container">
+            <h2 class="section-title" data-cn="核心技能" data-en="Core Competencies">核心技能</h2>
+            <p class="section-desc" data-cn="我的核心技能与专长。" data-en="My core skills and expertise.">我的核心技能与专长。</p>
+            
+            <div class="skills-grid">
+                <div class="skills-column">
+                    <h3 class="skills-column-title" data-cn="技术技能" data-en="Technical Skills">技术技能</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name" data-cn="机器学习" data-en="Machine Learning">机器学习</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name" data-cn="自然语言处理" data-en="Natural Language Processing">自然语言处理</span>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name" data-cn="Python" data-en="Python">Python</span>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name" data-cn="数据分析" data-en="Data Analysis">数据分析</span>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name" data-cn="模型评测" data-en="Model Evaluation">模型评测</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="90"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skills-column">
+                    <h3 class="skills-column-title" data-cn="语言与软技能" data-en="Language & Soft Skills">语言与软技能</h3>
+                    <div class="skill-item lang-has-audio" data-audio="audio/普通话.m4a">
+                        <div class="skill-header">
+                            <span class="skill-name" data-cn="普通话（流利，二级甲等）" data-en="Mandarin (Fluent, Grade 2 Level A)">普通话（流利，二级甲等）</span>
+                            <span class="lang-audio-hint"><i class="fas fa-headphones"></i> <span class="lang-audio-hint-text" data-cn="点击收听一句话介绍" data-en="Click to hear greeting">点击收听一句话介绍</span></span>
+                            <span class="skill-percent">100%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="100"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item lang-has-audio" data-audio="audio/英语.m4a">
+                        <div class="skill-header">
+                            <span class="skill-name" data-cn="英语（流利，专业口译/笔译）" data-en="English (Fluent, Professional Interpreting/Translation)">英语（流利，专业口译/笔译）</span>
+                            <span class="lang-audio-hint"><i class="fas fa-headphones"></i> <span class="lang-audio-hint-text" data-cn="点击收听一句话介绍" data-en="Click to hear greeting">点击收听一句话介绍</span></span>
+                            <span class="skill-percent">95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="95"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item lang-has-audio" data-audio="audio/粤语.m4a">
+                        <div class="skill-header">
+                            <span class="skill-name" data-cn="粤语（日常交流）" data-en="Cantonese (Daily Communication)">粤语（日常交流）</span>
+                            <span class="lang-audio-hint"><i class="fas fa-headphones"></i> <span class="lang-audio-hint-text" data-cn="点击收听一句话介绍" data-en="Click to hear greeting">点击收听一句话介绍</span></span>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item lang-has-audio" data-audio="audio/日语.m4a">
+                        <div class="skill-header">
+                            <span class="skill-name" data-cn="日语（日常交流）" data-en="Japanese (Daily Communication)">日语（日常交流）</span>
+                            <span class="lang-audio-hint"><i class="fas fa-headphones"></i> <span class="lang-audio-hint-text" data-cn="点击收听一句话介绍" data-en="Click to hear greeting">点击收听一句话介绍</span></span>
+                            <span class="skill-percent">75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="75"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item lang-has-audio" data-audio="audio/印尼语.m4a">
+                        <div class="skill-header">
+                            <span class="skill-name" data-cn="印尼语（日常交流）" data-en="Indonesian (Daily Communication)">印尼语（日常交流）</span>
+                            <span class="lang-audio-hint"><i class="fas fa-headphones"></i> <span class="lang-audio-hint-text" data-cn="点击收听一句话介绍" data-en="Click to hear greeting">点击收听一句话介绍</span></span>
+                            <span class="skill-percent">70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="70"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section class="section" id="awards">
+        <div class="container">
+            <h2 class="section-title" data-cn="奖项与荣誉" data-en="Awards & Honors">奖项与荣誉</h2>
+            <p class="section-desc" data-cn="展示我在学术和专业追求中的奉献精神和卓越成就。" data-en="Recognitions and achievements that demonstrate my dedication and excellence in academic and professional pursuits.">展示我在学术和专业追求中的奉献精神和卓越成就。</p>
+            
+            <div class="awards-grid">
+                <div class="award-card">
+                    <h3 class="award-card-title" data-cn="奖学金" data-en="Scholarships">奖学金</h3>
+                    <ul class="award-list">
+                        <li>
+                            <i class="fas fa-trophy award-icon"></i>
+                            <span data-cn="2020-2023 | 连续三年获得国家励志奖学金、校长一等奖学金" data-en="2020-2023 | Three consecutive years of National Inspirational Scholarship and President's First-Class Scholarship">2020-2023 | 连续三年获得国家励志奖学金、校长一等奖学金</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="award-card">
+                    <h3 class="award-card-title" data-cn="竞赛与奖项" data-en="Competitions & Awards">竞赛与奖项</h3>
+                    <ul class="award-list">
+                        <li>
+                            <i class="fas fa-trophy award-icon"></i>
+                            <span data-cn="2022-2025 | 先后获全国行业+英语能力大赛医学方向高校组一等奖、全国高校商务英语竞赛英语专业组一等奖、全国大学生英语竞赛B类国家级一等奖、中华笔译大赛英汉互译（医学）半决赛一等奖" data-en="2022-2025 | First Prize in National Industry + English Competence Competition (Medical Direction, College Group), First Prize in National College Business English Competition (English Major Group), First Prize in National College English Competition (Category B, National Level), First Prize in Semi-finals of Chinese Translation Competition (English-Chinese Translation, Medical)">2022-2025 | 先后获全国行业+英语能力大赛医学方向高校组一等奖、全国高校商务英语竞赛英语专业组一等奖、全国大学生英语竞赛B类国家级一等奖、中华笔译大赛英汉互译（医学）半决赛一等奖</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-trophy award-icon"></i>
+                            <span data-cn="2022-2025 | 外研社·国才杯理解当代中国口译国赛银奖、中西部翻译大赛口译决赛一等奖、湖北省翻译大赛口译决赛二等奖与特等奖（第一名）等多项国家级、省级英语赛事重大奖" data-en="2022-2025 | Silver Award in FLTRP·Guocai Cup Understanding Contemporary China Interpreting National Competition, First Prize in Midwest Translation Competition Interpreting Finals, Second Prize and Special Prize (First Place) in Hubei Translation Competition Interpreting Finals, and many other major national and provincial English competition awards">2022-2025 | 外研社·国才杯理解当代中国口译国赛银奖、中西部翻译大赛口译决赛一等奖、湖北省翻译大赛口译决赛二等奖与特等奖（第一名）等多项国家级、省级英语赛事重大奖</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section section-gray" id="projects">
+        <div class="container">
+            <h2 class="section-title" data-cn="AI项目经历" data-en="AI Project Experience">AI项目经历</h2>
+            <p class="section-desc" data-cn="展示我在AI技术和产品开发方面的实践经验。" data-en="Showcase of my hands-on experience with AI technologies and product development.">展示我在AI技术和产品开发方面的实践经验。</p>
+            
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title" data-cn="豆包英语口语练习核心项目全流程优化" data-en="Doubao English Speaking Practice Optimization">豆包英语口语练习核心项目全流程优化</h3>
+                        <span class="project-badge" data-cn="字节跳动" data-en="ByteDance">字节跳动</span>
+                    </div>
+                    <p class="project-desc" data-cn="作为项目Owner牵头全流程推进，定义调研边界与细分人群（职场晋升面试、留学雅思备考、日常交流用户），通过多维度研究方法系统拆解用户痛点。" data-en="As project owner, led the end-to-end optimization of Doubao's English speaking practice core project, defining research boundaries and segmenting user groups (career promotion interviews, IELTS preparation for study abroad, daily communication users), systematically dismantling user pain points through multi-dimensional research methods.">作为项目Owner牵头全流程推进，定义调研边界与细分人群（职场晋升面试、留学雅思备考、日常交流用户），通过多维度研究方法系统拆解用户痛点。</p>
+                    <ul class="project-points">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-cn="通过问卷调研（回收有效样本2000+）、深度用户访谈（50+人次）、产品后台数据痛点分析等多维度手段，系统拆解不同人群的使用场景、回复机制偏好、缺乏持续练习动力等核心诉求" data-en="Through questionnaire surveys (2000+ valid samples), in-depth user interviews (50+ people), and product backend data pain point analysis, systematically dismantled core demands such as usage scenarios, reply mechanism preferences, and lack of motivation for continuous practice across different user groups">通过问卷调研（回收有效样本2000+）、深度用户访谈（50+人次）、产品后台数据痛点分析等多维度手段，系统拆解不同人群的使用场景、回复机制偏好、缺乏持续练习动力等核心诉求</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-cn="基于用户画像与痛点评析，主导设计差异化解决方案：搭建"初级-中级-高级"三级别难度分层体系（匹配不同英语基础用户），制定场景对话的输出逻辑规范（强化自然与适配性），从内容、交互等方面优化用户使用体验" data-en="Based on user portraits and pain point analysis, led the design of differentiated solutions: built a three-level difficulty system (beginner-intermediate-advanced) to match users with different English proficiency levels, established output logic specifications for scenario-based conversations, optimized user experience from content and interaction perspectives">基于用户画像与痛点评析，主导设计差异化解决方案：搭建"初级-中级-高级"三级别难度分层体系（匹配不同英语基础用户），制定场景对话的输出逻辑规范（强化自然与适配性），从内容、交互等方面优化用户使用体验</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-cn="联动算法团队完成需求对齐，撰写产品需求文档（PRD），明确评测体系与验收标准，同步调研数据与用户行为洞察，协助算法团队优化模型适配逻辑，保障解决方案的技术落地可行性" data-en="Collaborated with algorithm team to align requirements, drafted product requirement documents (PRD), clarified evaluation systems and acceptance criteria, synchronized research data and user behavior insights, assisted algorithm team in optimizing model adaptation logic">联动算法团队完成需求对齐，撰写产品需求文档（PRD），明确评测体系与验收标准，同步调研数据与用户行为洞察，协助算法团队优化模型适配逻辑，保障解决方案的技术落地可行性</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-cn="同步开展主流英语口语练习竞品模型对比评测，围绕ASR（准确率）、TTS（音色自然度、语调流畅性、情感贴合度、生成连贯性）与回复内容表现（准确性、话题承接推进力、难易度适配性、场景贴合度）核心维度，完成针对性对比分析，提炼产品差异化优化方向" data-en="Simultaneously conducted competitive model comparison evaluations for mainstream English speaking practice products, completed targeted comparative analysis around core dimensions: ASR (accuracy), TTS (voice similarity, speech rate adaptability, pronunciation accuracy), and reply content performance, extracting product differentiation optimization directions">同步开展主流英语口语练习竞品模型对比评测，围绕ASR（准确率）、TTS（音色自然度、语调流畅性、情感贴合度、生成连贯性）与回复内容表现（准确性、话题承接推进力、难易度适配性、场景贴合度）核心维度，完成针对性对比分析，提炼产品差异化优化方向</span>
+                        </li>
+                    </ul>
+                    <div class="project-tags">
+                        <span class="tag" data-cn="产品管理" data-en="Product Management">产品管理</span>
+                        <span class="tag" data-cn="用户研究" data-en="User Research">用户研究</span>
+                        <span class="tag" data-cn="竞品分析" data-en="Competitive Analysis">竞品分析</span>
+                        <span class="tag" data-cn="PRD撰写" data-en="PRD Writing">PRD撰写</span>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title" data-cn="音色克隆模型稳定性评测优化" data-en="Voice Cloning Model Stability Evaluation & Optimization">音色克隆模型稳定性评测优化</h3>
+                        <span class="project-badge" data-cn="字节跳动" data-en="ByteDance">字节跳动</span>
+                    </div>
+                    <p class="project-desc" data-cn="作为项目Owner牵头全流程评测，明确总理新闻发布会、内部技术会议场景的评测标准，搭建"策略对比+效果量化"评测框架，聚焦ROI核心目标设计对比方案。" data-en="As project owner, led end-to-end evaluation, clarified evaluation standards for Premier's press conferences and internal technical meeting scenarios, built a 'strategy comparison + effect quantification' evaluation framework, focused on ROI core goals to design comparison plans.">作为项目Owner牵头全流程评测，明确总理新闻发布会、内部技术会议场景的评测标准，搭建"策略对比+效果量化"评测框架，聚焦ROI核心目标设计对比方案。</p>
+                    <ul class="project-points">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-cn="评测各策略ROI，定位降噪效果、内核技术" data-en="Evaluated ROI of each strategy, positioned noise reduction effects and core technologies">评测各策略ROI，定位降噪效果、内核技术</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-cn="明确音色相似度、语速适配性、发音准确性、性别匹配度、内容幻觉五大核心评测维度，推动多轮测试，系统性对比3种参数调整策略与线上原有策略的表现差异" data-en="Clarified five core evaluation dimensions: voice similarity, speech rate adaptability, pronunciation accuracy, gender matching, and content hallucination, promoted multiple rounds of testing, systematically compared performance differences between 3 parameter adjustment strategies and original online strategy">明确音色相似度、语速适配性、发音准确性、性别匹配度、内容幻觉五大核心评测维度，推动多轮测试，系统性对比3种参数调整策略与线上原有策略的表现差异</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-cn="拉齐评价标准，梳理关键问题：包括克隆音色相似度不足、语速过快、英语口音偏差、性别错误及内容幻觉等模型劣化点，并撰写评估报告" data-en="Unified evaluation standards, identified key issues: including insufficient cloned voice similarity, overly fast speech rate, English accent deviation, gender errors, and content hallucination as model degradation points, and wrote evaluation reports">拉齐评价标准，梳理关键问题：包括克隆音色相似度不足、语速过快、英语口音偏差、性别错误及内容幻觉等模型劣化点，并撰写评估报告</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-cn="联动技术团队同步评测结果，基于ROI优先拆解问题根因，输出针对性优化建议，推动策略迭代方向对齐，为模型效果提升提供数据支撑" data-en="Collaborated with technical team to synchronize evaluation results, prioritized problem root cause analysis based on ROI, output targeted optimization suggestions, promoted alignment of strategy iteration directions, provided data support for model performance improvement">联动技术团队同步评测结果，基于ROI优先拆解问题根因，输出针对性优化建议，推动策略迭代方向对齐，为模型效果提升提供数据支撑</span>
+                        </li>
+                    </ul>
+                    <div class="project-tags">
+                        <span class="tag" data-cn="模型评测" data-en="Model Evaluation">模型评测</span>
+                        <span class="tag" data-cn="数据分析" data-en="Data Analysis">数据分析</span>
+                        <span class="tag" data-cn="策略优化" data-en="Strategy Optimization">策略优化</span>
+                        <span class="tag" data-cn="报告撰写" data-en="Report Writing">报告撰写</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal Projects -->
+            <div class="personal-projects">
+                <h3 class="personal-projects-title" data-cn="个人项目" data-en="Personal Projects">个人项目</h3>
+                <div class="personal-projects-grid">
+                    <a href="tts-google.html" class="personal-project-card">
+                        <div class="personal-project-icon blue">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                        <h4 class="personal-project-title" data-cn="印尼语TTS语音合成系统" data-en="Indonesian TTS Speech Synthesis System">印尼语TTS语音合成系统</h4>
+                        <p class="personal-project-desc" data-cn="自主搭建的印尼语文本转语音系统，提供高质量的语音合成功能。" data-en="Self-built Indonesian text-to-speech system that provides high-quality speech synthesis functionality.">自主搭建的印尼语文本转语音系统，提供高质量的语音合成功能。</p>
+                        <span class="personal-project-link" data-cn="查看项目" data-en="View Project">
+                            <i class="fas fa-external-link-alt"></i>
+                        </span>
+                    </a>
+                    <div class="personal-project-card">
+                        <div class="personal-project-icon green">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h4 class="personal-project-title" data-cn="AI辅助翻译工具" data-en="AI-assisted Translation Tool">AI辅助翻译工具</h4>
+                        <p class="personal-project-desc" data-cn="结合机器学习和NLP技术开发的翻译辅助工具，提高专业翻译效率和准确性。" data-en="Translation assistance tool developed with machine learning and NLP technologies to improve professional translation efficiency and accuracy.">结合机器学习和NLP技术开发的翻译辅助工具，提高专业翻译效率和准确性。</p>
+                    </div>
+                    <a href="youtube_to_feishu.py" download="youtube_to_feishu.py" class="personal-project-card">
+                        <div class="personal-project-icon indigo">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h4 class="personal-project-title" data-cn="YouTube字幕+豆包翻译+飞书文档自动化" data-en="YouTube → Doubao → Feishu Automation">YouTube字幕+豆包翻译+飞书文档自动化</h4>
+                        <p class="personal-project-desc" data-cn="完整流程自动化：YouTube字幕提取 → 豆包大模型API翻译（如医学英中）→ 飞书API创建文档并保存至飞书云文档，支持长文本分块翻译与结构化输出。" data-en="End-to-end automation: YouTube subtitle extraction → Doubao LLM API translation (e.g., medical EN–ZH) → Feishu API document creation and cloud storage, with chunked translation and structured output.">完整流程自动化：YouTube字幕提取 → 豆包大模型API翻译（如医学英中）→ 飞书API创建文档并保存至飞书云文档，支持长文本分块翻译与结构化输出。</p>
+                        <span class="personal-project-link" data-cn="下载脚本" data-en="Download Script">
+                            <i class="fas fa-download"></i>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section" id="experience">
+        <div class="container">
+            <h2 class="section-title" data-cn="工作经历" data-en="Professional Experience">工作经历</h2>
+            <p class="section-desc" data-cn="我的工作经验和对AI与产品管理项目的贡献。" data-en="My work experience and contributions to AI and product management projects.">我的工作经验和对AI与产品管理项目的贡献。</p>
+            
+            <div class="experience-timeline">
+                <!-- Experience 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3 class="timeline-title" data-cn="产品研发与工程架构-PDI语言中心" data-en="Product R&D and Engineering Architecture - PDI Language Center">产品研发与工程架构-PDI语言中心</h3>
+                            <span class="timeline-period" data-cn="2025.11-2026.01" data-en="2025.11-2026.01">2025.11-2026.01</span>
+                        </div>
+                        <h4 class="timeline-company" data-cn="字节跳动" data-en="ByteDance">字节跳动</h4>
+                        <ul class="timeline-points">
+                            <li>
+                                <i class="fas fa-arrow-right"></i>
+                                <span data-cn="为PICO、TT及Data团队提供日常笔译、同声传译等专业语言支持，覆盖产品需求文档、InfoSec培训及跨团队沟通材料等场景，保障中外协作顺畅" data-en="Provided daily translation, simultaneous interpretation and other professional language support for PICO, TT and Data teams, covering product requirement documents, InfoSec training and cross-team communication materials to ensure smooth Chinese-foreign collaboration">为PICO、TT及Data团队提供日常笔译、同声传译等专业语言支持，覆盖产品需求文档、InfoSec培训及跨团队沟通材料等场景，保障中外协作顺畅</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-arrow-right"></i>
+                                <span data-cn="深度参与语音模型迭代，聚焦模型效果及音色克隆策略开展专项评测，设计贴合业务场景的评测维度与用例，输出模型评测表现痛点" data-en="Deeply participated in voice model iterations, focused on model effects and voice cloning strategy special evaluations, designed evaluation dimensions and use cases that fit business scenarios, output model evaluation performance pain points">深度参与语音模型迭代，聚焦模型效果及音色克隆策略开展专项评测，设计贴合业务场景的评测维度与用例，输出模型评测表现痛点</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-arrow-right"></i>
+                                <span data-cn="负责ALLQA non-critical数据验收工作，梳理数据完整性、准确性等核心校验要点，协助建立标准化校验流程，全程跟进数据质量核查与问题整改，确保输入模型的数据符合业务及技术要求" data-en="Responsible for ALLQA non-critical data acceptance work, sorted out core verification points such as data integrity and accuracy, assisted in establishing standardized verification processes, followed up on data quality verification and problem rectification throughout the process">负责ALLQA non-critical数据验收工作，梳理数据完整性、准确性等核心校验要点，协助建立标准化校验流程，全程跟进数据质量核查与问题整改，确保输入模型的数据符合业务及技术要求</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Experience 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3 class="timeline-title" data-cn="音视频模型-语音-ASR策略与交付" data-en="Audio-Visual Model - Voice - ASR Strategy and Delivery">音视频模型-语音-ASR策略与交付</h3>
+                            <span class="timeline-period" data-cn="2025.06-2025.11" data-en="2025.06-2025.11">2025.06-2025.11</span>
+                        </div>
+                        <h4 class="timeline-company" data-cn="字节跳动" data-en="ByteDance">字节跳动</h4>
+                        <ul class="timeline-points">
+                            <li>
+                                <i class="fas fa-arrow-right"></i>
+                                <span data-cn="参与豆包英语口语练习核心项目全流程优化，覆盖数据供应商筛选、资质审核及语料质量基础校验等供应商管理工作" data-en="Participated in the full-process optimization of Doubao's English speaking practice core project, covering data supplier screening, qualification review and basic verification of corpus quality and other supplier management work">参与豆包英语口语练习核心项目全流程优化，覆盖数据供应商筛选、资质审核及语料质量基础校验等供应商管理工作</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-arrow-right"></i>
+                                <span data-cn="协助梳理内容话题分类与难度分级逻辑，搭建内容质量体系雏形，同时配合推进豆包英语训练复盘评测机制" data-en="Assisted in organizing content topic classification and difficulty grading logic, built the prototype of content quality system, and simultaneously cooperated in promoting Doubao English training review and evaluation mechanisms">协助梳理内容话题分类与难度分级逻辑，搭建内容质量体系雏形，同时配合推进豆包英语训练复盘评测机制</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-arrow-right"></i>
+                                <span data-cn="支持汉英/英汉口译SFT同传模型训练、制标与评测框架搭建等优化任务，对模型效果及音色克隆策略开展专项评测，为产品体验提升夯实基础" data-en="Supported Chinese-English/English-Chinese interpretation SFT simultaneous interpretation model training, labeling, and evaluation framework construction optimization tasks, conducted special evaluations on model effects and voice cloning strategies">支持汉英/英汉口译SFT同传模型训练、制标与评测框架搭建等优化任务，对模型效果及音色克隆策略开展专项评测，为产品体验提升夯实基础</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Experience 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3 class="timeline-title" data-cn="英语+口译教研" data-en="English + Interpretation Teaching & Research">英语+口译教研</h3>
+                            <span class="timeline-period" data-cn="2021-至今" data-en="2021-Present">2021-至今</span>
+                        </div>
+                        <h4 class="timeline-company" data-cn="自由职业" data-en="Freelancer">自由职业</h4>
+                        <ul class="timeline-points">
+                            <li>
+                                <i class="fas fa-arrow-right"></i>
+                                <span data-cn="深耕英语全年龄段教研与授课工作，覆盖学龄前儿童至成人全学段，在教学实践中积累了扎实的学情分析与研究能力" data-en="Deeply engaged in English teaching and research work for all age groups, covering preschool children to adults, accumulated solid learning situation analysis and research capabilities in teaching practice">深耕英语全年龄段教研与授课工作，覆盖学龄前儿童至成人全学段，在教学实践中积累了扎实的学情分析与研究能力</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-arrow-right"></i>
+                                <span data-cn="通过与不同年龄、基础的学生深度互动，快速精准捕捉其英语学习痛点，基于此输出适配性学习方案" data-en="Through in-depth interaction with students of different ages and foundations, quickly and accurately captured their English learning pain points, and based on this, output adaptive learning plans">通过与不同年龄、基础的学生深度互动，快速精准捕捉其英语学习痛点，基于此输出适配性学习方案</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-arrow-right"></i>
+                                <span data-cn="建立「教学反馈-教研迭代」的闭环机制，结合学生课堂表现、课后反馈持续优化教学内容，强化对学生需求的洞察、精准定位及针对性解决方案输出的能力" data-en="Established a closed-loop mechanism of 'teaching feedback - teaching research iteration', continuously optimized teaching content based on student classroom performance and after-class feedback, strengthening the ability to understand student needs, accurately locate problems, and output targeted solutions">建立「教学反馈-教研迭代」的闭环机制，结合学生课堂表现、课后反馈持续优化教学内容，强化对学生需求的洞察、精准定位及针对性解决方案输出的能力</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section section-gray" id="education">
+        <div class="container">
+            <h2 class="section-title" data-cn="教育与证书" data-en="Education & Certifications">教育与证书</h2>
+            <p class="section-desc" data-cn="我的学术背景和专业证书。" data-en="My academic background and professional certifications.">我的学术背景和专业证书。</p>
+            
+            <div class="education-grid">
+                <div class="education-column">
+                    <h3 class="education-column-title" data-cn="教育背景" data-en="Education">教育背景</h3>
+                    
+                    <div class="edu-card">
+                        <div class="edu-header">
+                            <h4 class="edu-degree" data-cn="硕士 - 英语口译" data-en="Master - English Interpretation">硕士 - 英语口译</h4>
+                            <span class="edu-period" data-cn="2024.09-至今" data-en="2024.09-Present">2024.09-至今</span>
+                        </div>
+                        <h5 class="edu-school" data-cn="中国人民大学" data-en="Renmin University of China">中国人民大学</h5>
+                        <div class="edu-details">
+                            <p>
+                                <i class="fas fa-graduation-cap"></i>
+                                <span data-cn="GPA: 3.98/4.0 (专业前2%)" data-en="GPA: 3.98/4.0 (Top 2% of major)">GPA: 3.98/4.0 (专业前2%)</span>
+                            </p>
+                            <p>
+                                <i class="fas fa-award"></i>
+                                <span data-cn="奖项: 二等奖学金、校三好学生" data-en="Awards: Second-Class Scholarship, University Merit Student">奖项: 二等奖学金、校三好学生</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="edu-card">
+                        <div class="edu-header">
+                            <h4 class="edu-degree" data-cn="学士 - 翻译专业" data-en="Bachelor - Translation">学士 - 翻译专业</h4>
+                            <span class="edu-period" data-cn="2020.09-2024.06" data-en="2020.09-2024.06">2020.09-2024.06</span>
+                        </div>
+                        <h5 class="edu-school" data-cn="天津外国语大学" data-en="Tianjin Foreign Studies University">天津外国语大学</h5>
+                        <div class="edu-details">
+                            <p>
+                                <i class="fas fa-graduation-cap"></i>
+                                <span data-cn="GPA: 4.29/5.0 (专业前2%)" data-en="GPA: 4.29/5.0 (Top 2% of major)">GPA: 4.29/5.0 (专业前2%)</span>
+                            </p>
+                            <p>
+                                <i class="fas fa-award"></i>
+                                <span data-cn="奖学金: 连续三年获得国家励志奖学金、校长一等奖学金" data-en="Scholarships: Three consecutive years of National Inspirational Scholarship and President's First-Class Scholarship">奖学金: 连续三年获得国家励志奖学金、校长一等奖学金</span>
+                            </p>
+                            <p>
+                                <i class="fas fa-star"></i>
+                                <span data-cn="2023年09月保送中国人民大学英语口译专业硕士学位" data-en="September 2023: Recommended for admission to Master's degree in English Interpretation at Renmin University of China">2023年09月保送中国人民大学英语口译专业硕士学位</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="education-column">
+                    <h3 class="education-column-title" data-cn="专业证书" data-en="Certifications">专业证书</h3>
+                    
+                    <div class="cert-card">
+                        <div class="cert-icon blue">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="cert-content">
+                            <h4 class="cert-title" data-cn="CATTI一级口译（最高级，全省通过人数个位数）" data-en="CATTI Level 1 Interpreting (Highest Level, Only Single-digit Pass Rate in the Province)">CATTI一级口译（最高级，全省通过人数个位数）</h4>
+                            <p class="cert-org" data-cn="中华人民共和国人力资源和社会保障部" data-en="Ministry of Human Resources and Social Security of the People's Republic of China">中华人民共和国人力资源和社会保障部</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cert-card">
+                        <div class="cert-icon green">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="cert-content">
+                            <h4 class="cert-title" data-cn="UNLPP口译P2" data-en="UNLPP Interpreting P2">UNLPP口译P2</h4>
+                            <p class="cert-org" data-cn="联合国语言人才培训体系" data-en="United Nations Language Training System">联合国语言人才培训体系</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cert-card">
+                        <div class="cert-icon purple">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="cert-content">
+                            <h4 class="cert-title" data-cn="上海外语口译高级口译证书" data-en="Shanghai Foreign Language Advanced Interpreting Certificate">上海外语口译高级口译证书</h4>
+                            <p class="cert-org" data-cn="上海市外语口译岗位资格证书考试委员会" data-en="Shanghai Foreign Language Interpreting Qualification Certificate Examination Committee">上海市外语口译岗位资格证书考试委员会</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cert-card">
+                        <div class="cert-icon yellow">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="cert-content">
+                            <h4 class="cert-title" data-cn="BEC高级" data-en="BEC Advanced">BEC高级</h4>
+                            <p class="cert-org" data-cn="剑桥大学考试委员会" data-en="Cambridge University Examination Board">剑桥大学考试委员会</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cert-card">
+                        <div class="cert-icon green">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="cert-content">
+                            <h4 class="cert-title" data-cn="托业890" data-en="TOEIC 890">托业890</h4>
+                            <p class="cert-org" data-cn="美国教育考试服务中心" data-en="Educational Testing Service">美国教育考试服务中心</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Translation Experience Section (Simplified) -->
+    <section class="section" id="translation">
+        <div class="container">
+            <h2 class="section-title" data-cn="专业翻译经验" data-en="Professional Translation Experience">专业翻译经验</h2>
+            <p class="section-desc" data-cn="在国际活动、政府会议和企业会议中拥有丰富的交替传译和同声传译经验。" data-en="Extensive experience in consecutive and simultaneous interpreting for international events, government meetings, and corporate conferences.">在国际活动、政府会议和企业会议中拥有丰富的交替传译和同声传译经验。</p>
+            
+            <div class="translation-grid">
+                <div class="translation-card translation-card-has-photo">
+                    <div class="translation-card-photo translation-card-photo-consecutive translation-card-photo-grid">
+                        <div class="photo-grid">
+                            <img src="images/consecutive-1.png" alt="">
+                            <img src="images/consecutive-2.png" alt="">
+                            <img src="images/consecutive-3.png" alt="">
+                            <img src="images/consecutive-4.png" alt="">
+                            <img src="images/consecutive-5.png" alt="">
+                            <img src="images/consecutive-6.png" alt="">
+                        </div>
+                    </div>
+                    <div class="translation-icon">
+                        <i class="fas fa-microphone-alt"></i>
+                    </div>
+                    <h3 class="translation-card-title" data-cn="交替传译" data-en="Consecutive Interpreting">交替传译</h3>
+                    <p class="translation-card-desc" data-cn="国际活动：一带一路研讨会、世界物联网大会；政府与使馆：国家发改委/文旅部培训课程、外国使馆/大使；企业与医疗：阿里巴巴达摩院、医疗专家交流、文化旅游活动等" data-en="International Events: Belt and Road Seminars, World IoT Conference; Government & Embassies: NDRC/MCT training courses, foreign embassies/ambassadors; Corporate & Medical: Alibaba DMEG, medical expert exchanges, cultural tourism events">国际活动：一带一路研讨会、世界物联网大会；政府与使馆：国家发改委/文旅部培训课程、外国使馆/大使；企业与医疗：阿里巴巴达摩院、医疗专家交流、文化旅游活动等</p>
+                </div>
+                
+                <div class="translation-card translation-card-has-photo">
+                    <div class="translation-card-photo translation-card-photo-simultaneous">
+                        <img src="images/interp-simultaneous.png" alt="" width="240" height="160">
+                    </div>
+                    <div class="translation-icon">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <h3 class="translation-card-title" data-cn="同声传译" data-en="Simultaneous Interpreting">同声传译</h3>
+                    <p class="translation-card-desc" data-cn="学术与外交：人民大学论坛、日本驻华大使、ISO会议；企业与政府：顶级互联网公司技术会议、河北旅游发展大会；重大活动：中非合作调研、"一带一路"可持续发展论坛等" data-en="Academic & Diplomatic: Renmin University forums, Japanese Ambassador to China, ISO meetings; Corporate & Government: Top internet company technical conferences, Hebei Tourism Development Conference; Major Events: China-Africa cooperation surveys, Belt and Road sustainable development forums">学术与外交：人民大学论坛、日本驻华大使、ISO会议；企业与政府：顶级互联网公司技术会议、河北旅游发展大会；重大活动：中非合作调研、"一带一路"可持续发展论坛等</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-gray" id="contact">
+        <div class="container">
+            <h2 class="section-title" data-cn="联系方式" data-en="Get in Touch">联系方式</h2>
+            <p class="section-desc" data-cn="有兴趣合作或交流吗？联系我！" data-en="Interested in connecting? Reach out!">有兴趣合作或交流吗？联系我！</p>
+            
+            <div class="contact-grid">
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <h3 class="contact-info-title" data-cn="联系信息" data-en="Contact Information">联系信息</h3>
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <div class="contact-icon blue">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="contact-item-label" data-cn="电话" data-en="Phone">电话</h4>
+                                <p class="contact-item-value copyable" data-copy="15895234178">15895234178</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon green">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="contact-item-label" data-cn="邮箱" data-en="Email">邮箱</h4>
+                                <p class="contact-item-value copyable" data-copy="niukai@ruc.edu.cn">niukai@ruc.edu.cn</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon purple">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="contact-item-label" data-cn="地点" data-en="Location">地点</h4>
+                                <p class="contact-item-value" data-cn="北京，中国" data-en="Beijing, China">北京，中国</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="contact-form-wrapper">
+                    <h3 class="contact-form-title" data-cn="给我发消息" data-en="Send Me a Message">给我发消息</h3>
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-group">
+                            <label for="name" class="form-label" data-cn="姓名" data-en="Name">姓名</label>
+                            <input type="text" id="name" name="name" class="form-input" placeholder="" data-placeholder-cn="请输入您的姓名" data-placeholder-en="Your name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label" data-cn="您的邮箱（用于接收回复）" data-en="Your Email (for reply)">您的邮箱（用于接收回复）</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="" data-placeholder-cn="请填写您能收到邮件的邮箱" data-placeholder-en="Email where you can receive replies" required>
+                            <span class="form-hint" data-cn="请确保邮箱正确，以便我回复到您的邮箱。" data-en="Please ensure it's correct so I can reply to you."></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="title" class="form-label" data-cn="主题" data-en="Subject">主题</label>
+                            <input type="text" id="title" name="title" class="form-input" placeholder="" data-placeholder-cn="请输入邮件主题" data-placeholder-en="Subject" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" class="form-label" data-cn="消息 / 详细联系方式与内容" data-en="Message / Contact details & content">消息 / 详细联系方式与内容</label>
+                            <textarea id="message" name="message" rows="5" class="form-textarea" placeholder="" data-placeholder-cn="请输入消息内容；建议可再次留下邮箱或电话，便于回复" data-placeholder-en="Your message; you may include email or phone again for easier reply" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="time" class="form-label" data-cn="首选时间（可选）" data-en="Preferred Time (Optional)">首选时间（可选）</label>
+                            <input type="text" id="time" name="time" class="form-input" placeholder="" data-placeholder-cn="请输入您希望联系的时间" data-placeholder-en="Preferred time">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary form-submit">
+                            <i class="fas fa-paper-plane"></i>
+                            <span data-cn="发送消息" data-en="Send Message">发送消息</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3 class="footer-logo" data-cn="个人简历" data-en="Resume">个人简历</h3>
+                    <p class="footer-tagline" data-cn="翻译 · 口译 · 多语言" data-en="Translation · Interpreting · Multilingual">翻译 · 口译 · 多语言</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#about" class="footer-link" data-cn="关于我" data-en="About">关于我</a>
+                    <a href="#skills" class="footer-link" data-cn="技能" data-en="Skills">技能</a>
+                    <a href="#projects" class="footer-link" data-cn="项目" data-en="Projects">项目</a>
+                    <a href="#experience" class="footer-link" data-cn="经历" data-en="Experience">经历</a>
+                    <a href="#education" class="footer-link" data-cn="教育" data-en="Education">教育</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright" data-cn="©2026 牛楷 版权所有" data-en="©2026 Niu Kai. All rights reserved.">©2026 牛楷 版权所有</p>
+            </div>
+        </div>
+        <button class="back-to-top" id="backToTop" aria-label="回到顶部">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 4L4 12H8V20H16V12H20L12 4Z" fill="currentColor"/>
+            </svg>
+        </button>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

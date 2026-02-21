@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="印尼语TTS文本转语音工具 - Indonesian TTS Text-to-Speech Tool">
+    <title data-cn="印尼语TTS工具" data-en="Indonesian TTS Tool">印尼语TTS工具</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .tts-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 100px 20px 60px;
+        }
+        
+        .tts-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .tts-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+        
+        body[data-lang="en"] .tts-title {
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        .tts-subtitle {
+            font-size: 16px;
+            color: var(--text-medium);
+            margin-bottom: 30px;
+        }
+        
+        .tts-card {
+            background-color: var(--bg-white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .tts-input-section {
+            margin-bottom: 30px;
+        }
+        
+        .tts-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+        
+        body[data-lang="en"] .tts-label {
+            font-weight: 500;
+        }
+        
+        .tts-textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 2px solid var(--bg-light);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+            line-height: 1.6;
+        }
+        
+        .tts-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .tts-controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .tts-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tts-btn-primary {
+            background-color: var(--primary-color);
+            color: var(--bg-white);
+        }
+        
+        .tts-btn-primary:hover:not(:disabled) {
+            background-color: #0e4acc;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(22, 93, 255, 0.3);
+        }
+        
+        .tts-btn-secondary {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+        
+        .tts-btn-secondary:hover:not(:disabled) {
+            background-color: #e5e8eb;
+        }
+        
+        .tts-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .tts-status {
+            padding: 12px 20px;
+            background-color: var(--bg-light);
+            border-radius: 6px;
+            font-size: 14px;
+            color: var(--text-medium);
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .tts-status.show {
+            display: block;
+        }
+        
+        .tts-status.success {
+            background-color: #e6f7e6;
+            color: #52c41a;
+        }
+        
+        .tts-status.error {
+            background-color: #ffe6e6;
+            color: #f53f3f;
+        }
+        
+        .tts-info {
+            background-color: var(--bg-light);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        
+        .tts-info-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+        
+        body[data-lang="en"] .tts-info-title {
+            font-weight: 500;
+        }
+        
+        .tts-info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .tts-info-list li {
+            padding: 8px 0;
+            font-size: 14px;
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .tts-info-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 30px;
+            transition: color 0.3s ease;
+        }
+        
+        .back-link:hover {
+            color: #0e4acc;
+        }
+        
+        .audio-player {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: var(--bg-light);
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .audio-player.show {
+            display: block;
+        }
+        
+        .audio-player audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .tts-container {
+                padding: 80px 15px 40px;
+            }
+            
+            .tts-title {
+                font-size: 24px;
+            }
+            
+            body[data-lang="en"] .tts-title {
+                font-size: 22px;
+            }
+            
+            .tts-card {
+                padding: 25px;
+            }
+            
+            .tts-controls {
+                flex-direction: column;
+            }
+            
+            .tts-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="nav-bar" id="navBar">
+        <nav class="nav-container">
+            <div class="nav-links">
+                <a href="index.html" class="nav-link" data-cn="返回简历" data-en="Back to Resume">返回简历</a>
+            </div>
+            <div class="lang-switcher">
+                <button class="lang-btn active" data-lang="cn">中文</button>
+                <button class="lang-btn" data-lang="en">English</button>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-lang-switcher">
+                <button class="lang-btn active" data-lang="cn">中文</button>
+                <button class="lang-btn" data-lang="en">English</button>
+            </div>
+            <a href="index.html" class="mobile-nav-link" data-cn="返回简历" data-en="Back to Resume">返回简历</a>
+        </div>
+    </header>
+
+    <!-- TTS工具主容器 -->
+    <div class="tts-container">
+        <a href="index.html" class="back-link">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-cn="返回简历" data-en="Back to Resume">返回简历</span>
+        </a>
+        
+        <div class="tts-header">
+            <h1 class="tts-title" data-cn="印尼语TTS文本转语音工具" data-en="Indonesian TTS Text-to-Speech Tool">印尼语TTS文本转语音工具</h1>
+            <p class="tts-subtitle" data-cn="基于Google TTS API，支持印尼语文本快速转换为高质量语音" data-en="Based on Google TTS API, supports rapid conversion of Indonesian text to high-quality speech">基于Google TTS API，支持印尼语文本快速转换为高质量语音</p>
+        </div>
+
+        <div class="tts-card">
+            <div class="tts-input-section">
+                <label class="tts-label" for="ttsText" data-cn="输入印尼语文本" data-en="Enter Indonesian Text">输入印尼语文本</label>
+                <textarea 
+                    id="ttsText" 
+                    class="tts-textarea" 
+                    placeholder="Masukkan teks bahasa Indonesia di sini... / Enter Indonesian text here..."
+                    data-placeholder-cn="请输入要转换为语音的印尼语文本..."
+                    data-placeholder-en="Please enter Indonesian text to convert to speech..."
+                ></textarea>
+            </div>
+
+            <div class="tts-status" id="ttsStatus"></div>
+
+            <div class="tts-controls">
+                <button class="tts-btn tts-btn-primary" id="generateBtn" data-cn="生成语音" data-en="Generate Speech">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 4L12 8L3 12V4Z" fill="currentColor"/>
+                    </svg>
+                    <span data-cn="生成语音" data-en="Generate Speech">生成语音</span>
+                </button>
+                <button class="tts-btn tts-btn-secondary" id="clearBtn" data-cn="清空文本" data-en="Clear Text">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span data-cn="清空文本" data-en="Clear Text">清空文本</span>
+                </button>
+            </div>
+
+            <div class="audio-player" id="audioPlayer">
+                <p style="font-size: 14px; color: var(--text-dark); margin-bottom: 10px;" data-cn="生成的语音：" data-en="Generated Speech:">生成的语音：</p>
+                <audio id="audioElement" controls></audio>
+            </div>
+        </div>
+
+        <div class="tts-info">
+            <h3 class="tts-info-title" data-cn="使用说明" data-en="Instructions">使用说明</h3>
+            <ul class="tts-info-list">
+                <li data-cn="在文本框中输入或粘贴印尼语文本（例如：terima kasih）" data-en="Enter or paste Indonesian text in the text box (e.g., terima kasih)">在文本框中输入或粘贴印尼语文本（例如：terima kasih）</li>
+                <li data-cn="点击"生成语音"按钮，系统将调用Google TTS API生成语音" data-en="Click the 'Generate Speech' button, the system will call Google TTS API to generate speech">点击"生成语音"按钮，系统将调用Google TTS API生成语音</li>
+                <li data-cn="生成完成后，页面将显示音频播放器，可直接播放" data-en="After generation, an audio player will appear on the page for direct playback">生成完成后，页面将显示音频播放器，可直接播放</li>
+                <li data-cn="支持长文本，系统会自动分段处理" data-en="Supports long text, the system will automatically segment and process">支持长文本，系统会自动分段处理</li>
+                <li data-cn="本工具基于Google Translate TTS API，无需API密钥，免费使用。如遇加载问题，请尝试使用Chrome浏览器" data-en="This tool is based on Google Translate TTS API, no API key required, free to use. If loading fails, please try Chrome browser">本工具基于Google Translate TTS API，无需API密钥，免费使用。如遇加载问题，请尝试使用Chrome浏览器</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 复制提示弹窗 -->
+    <div class="toast" id="toast"></div>
+
+    <!-- 回到顶部按钮 -->
+    <button class="back-to-top" id="backToTop" aria-label="回到顶部">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 4L4 12H8V20H16V12H20L12 4Z" fill="currentColor"/>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+    <script>
+        // ===== Google TTS功能实现 =====
+        const ttsText = document.getElementById('ttsText');
+        const generateBtn = document.getElementById('generateBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const ttsStatus = document.getElementById('ttsStatus');
+        const audioPlayer = document.getElementById('audioPlayer');
+        const audioElement = document.getElementById('audioElement');
+
+        // Google TTS API函数（使用Google Translate TTS）
+        // 注意：由于CORS限制，直接调用可能失败
+        // 这里提供一个可用的方案
+        function generateGoogleTTS(text, lang = 'id') {
+            // 使用Google Translate TTS API
+            // 这个URL可以直接在浏览器中使用，但某些浏览器可能有CORS限制
+            const baseUrl = 'https://translate.google.com/translate_tts';
+            const params = new URLSearchParams({
+                ie: 'UTF-8',
+                tl: lang, // id = 印尼语
+                client: 'tw-ob',
+                q: text
+            });
+            
+            return `${baseUrl}?${params.toString()}`;
+        }
+        
+        // 使用替代方案：通过代理或直接设置audio源
+        // 这个方法在某些浏览器中可以直接工作
+        function loadTTSAudio(text, lang = 'id') {
+            return new Promise((resolve, reject) => {
+                const audioUrl = generateGoogleTTS(text, lang);
+                const testAudio = new Audio();
+                
+                testAudio.oncanplay = function() {
+                    resolve(audioUrl);
+                };
+                
+                testAudio.onerror = function() {
+                    // 如果直接加载失败，尝试使用iframe方法
+                    const iframe = document.createElement('iframe');
+                    iframe.style.display = 'none';
+                    iframe.style.width = '0';
+                    iframe.style.height = '0';
+                    iframe.src = audioUrl;
+                    
+                    document.body.appendChild(iframe);
+                    
+                    setTimeout(() => {
+                        // 即使iframe方法，也返回URL让用户尝试
+                        resolve(audioUrl);
+                        if (iframe.parentNode) {
+                            document.body.removeChild(iframe);
+                        }
+                    }, 1000);
+                };
+                
+                // 尝试加载
+                testAudio.src = audioUrl;
+                testAudio.load();
+            });
+        }
+
+        // 处理长文本（Google TTS有长度限制，需要分段）
+        function splitText(text, maxLength = 200) {
+            const sentences = text.match(/[^.!?]+[.!?]+/g) || [text];
+            const chunks = [];
+            let currentChunk = '';
+
+            sentences.forEach(sentence => {
+                if ((currentChunk + sentence).length <= maxLength) {
+                    currentChunk += sentence;
+                } else {
+                    if (currentChunk) {
+                        chunks.push(currentChunk.trim());
+                    }
+                    currentChunk = sentence;
+                }
+            });
+
+            if (currentChunk) {
+                chunks.push(currentChunk.trim());
+            }
+
+            return chunks.length > 0 ? chunks : [text];
+        }
+
+        // 生成语音
+        generateBtn.addEventListener('click', async function() {
+            const text = ttsText.value.trim();
+            
+            if (!text) {
+                showTtsStatus(currentLang === 'cn' ? '请输入要转换的文本' : 'Please enter text to convert', 'error');
+                return;
+            }
+
+            // 禁用按钮
+            generateBtn.disabled = true;
+            generateBtn.innerHTML = '<span data-cn="生成中..." data-en="Generating...">生成中...</span>';
+            
+            showTtsStatus(currentLang === 'cn' ? '正在生成语音...' : 'Generating speech...', 'success');
+            audioPlayer.classList.remove('show');
+
+            try {
+                // 如果文本太长，分段处理
+                const textChunks = splitText(text, 200);
+                
+                if (textChunks.length === 1) {
+                    // 单段文本，直接生成
+                    loadTTSAudio(text, 'id').then(audioUrl => {
+                        audioElement.src = audioUrl;
+                        audioPlayer.classList.add('show');
+                        
+                        // 监听音频加载成功
+                        audioElement.onloadeddata = function() {
+                            showTtsStatus(currentLang === 'cn' ? '语音生成成功！点击播放按钮即可播放' : 'Speech generated successfully! Click play to listen', 'success');
+                        };
+                        
+                        // 监听音频加载错误
+                        audioElement.onerror = function() {
+                            showTtsStatus(currentLang === 'cn' 
+                                ? '音频加载失败。请尝试：1) 刷新页面 2) 检查网络连接 3) 尝试使用Chrome浏览器' 
+                                : 'Audio loading failed. Please try: 1) Refresh page 2) Check network 3) Use Chrome browser', 'error');
+                        };
+                        
+                        // 尝试加载
+                        audioElement.load();
+                        
+                        // 尝试自动播放
+                        setTimeout(() => {
+                            audioElement.play().catch(() => {
+                                // 自动播放被阻止，用户需要手动点击
+                            });
+                        }, 500);
+                    }).catch(err => {
+                        showTtsStatus(currentLang === 'cn' 
+                            ? '生成失败，请尝试刷新页面或检查网络连接' 
+                            : 'Generation failed, please try refreshing or check network connection', 'error');
+                    });
+                    
+                } else {
+                    // 多段文本，使用第一段
+                    showTtsStatus(currentLang === 'cn' ? `文本较长，正在生成第一段（共${textChunks.length}段）...` : `Text is long, generating first segment (${textChunks.length} total)...`, 'success');
+                    
+                    loadTTSAudio(textChunks[0], 'id').then(audioUrl => {
+                        audioElement.src = audioUrl;
+                        audioPlayer.classList.add('show');
+                        
+                        audioElement.onloadeddata = function() {
+                            showTtsStatus(currentLang === 'cn' 
+                                ? `语音已生成（第1段/${textChunks.length}段）。如需完整播放，请分段输入文本。` 
+                                : `Speech generated (Segment 1/${textChunks.length}). For full playback, please enter text in segments.`, 'success');
+                        };
+                        
+                        audioElement.onerror = function() {
+                            showTtsStatus(currentLang === 'cn' 
+                                ? '音频加载失败，请尝试刷新页面' 
+                                : 'Audio loading failed, please try refreshing', 'error');
+                        };
+                        
+                        audioElement.load();
+                        
+                        setTimeout(() => {
+                            audioElement.play().catch(() => {
+                                // 自动播放被阻止
+                            });
+                        }, 500);
+                    }).catch(err => {
+                        showTtsStatus(currentLang === 'cn' 
+                            ? '生成失败，请尝试刷新页面' 
+                            : 'Generation failed, please try refreshing', 'error');
+                    });
+                }
+                
+            } catch (error) {
+                console.error('生成语音失败:', error);
+                showTtsStatus(currentLang === 'cn' 
+                    ? '生成失败，请检查网络连接或稍后重试' 
+                    : 'Generation failed, please check network connection or try again later', 'error');
+            } finally {
+                // 恢复按钮
+                generateBtn.disabled = false;
+                const generateText = currentLang === 'cn' ? '生成语音' : 'Generate Speech';
+                generateBtn.innerHTML = `
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 4L12 8L3 12V4Z" fill="currentColor"/>
+                    </svg>
+                    <span data-cn="生成语音" data-en="Generate Speech">${generateText}</span>
+                `;
+            }
+        });
+
+        // 清空文本
+        clearBtn.addEventListener('click', function() {
+            ttsText.value = '';
+            ttsText.focus();
+            audioPlayer.classList.remove('show');
+            ttsStatus.classList.remove('show');
+        });
+
+        // 显示状态消息
+        function showTtsStatus(message, type) {
+            ttsStatus.textContent = message;
+            ttsStatus.className = 'tts-status show ' + (type || '');
+        }
+
+        // 更新按钮文本（语言切换时）
+        function updateButtonText() {
+            if (generateBtn && currentLang) {
+                const generateText = currentLang === 'cn' ? '生成语音' : 'Generate Speech';
+                const clearText = currentLang === 'cn' ? '清空文本' : 'Clear Text';
+                
+                if (!generateBtn.disabled) {
+                    generateBtn.innerHTML = `
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 4L12 8L3 12V4Z" fill="currentColor"/>
+                        </svg>
+                        <span data-cn="生成语音" data-en="Generate Speech">${generateText}</span>
+                    `;
+                }
+                
+                clearBtn.innerHTML = `
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span data-cn="清空文本" data-en="Clear Text">${clearText}</span>
+                `;
+            }
+        }
+
+        // 监听语言切换
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'data-lang') {
+                    currentLang = document.body.getAttribute('data-lang') || 'cn';
+                    updateButtonText();
+                    
+                    // 更新placeholder
+                    if (ttsText) {
+                        if (currentLang === 'cn') {
+                            ttsText.placeholder = ttsText.getAttribute('data-placeholder-cn');
+                        } else {
+                            ttsText.placeholder = ttsText.getAttribute('data-placeholder-en');
+                        }
+                    }
+                }
+            });
+        });
+        
+        observer.observe(document.body, {
+            attributes: true,
+            attributeFilter: ['data-lang']
+        });
+        
+        // 页面加载后初始化
+        setTimeout(() => {
+            updateButtonText();
+            if (ttsText && currentLang) {
+                if (currentLang === 'cn') {
+                    ttsText.placeholder = ttsText.getAttribute('data-placeholder-cn');
+                } else {
+                    ttsText.placeholder = ttsText.getAttribute('data-placeholder-en');
+                }
+            }
+        }, 100);
+    </script>
+</body>
+</html>

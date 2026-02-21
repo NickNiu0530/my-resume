@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="印尼语TTS文本转语音工具 - Indonesian TTS Text-to-Speech Tool">
+    <title data-cn="印尼语TTS工具" data-en="Indonesian TTS Tool">印尼语TTS工具</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .tts-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 100px 20px 60px;
+        }
+        
+        .tts-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .tts-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+        
+        body[data-lang="en"] .tts-title {
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        .tts-subtitle {
+            font-size: 16px;
+            color: var(--text-medium);
+            margin-bottom: 30px;
+        }
+        
+        .tts-card {
+            background-color: var(--bg-white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .tts-input-section {
+            margin-bottom: 30px;
+        }
+        
+        .tts-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+        
+        body[data-lang="en"] .tts-label {
+            font-weight: 500;
+        }
+        
+        .tts-textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 2px solid var(--bg-light);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+            line-height: 1.6;
+        }
+        
+        .tts-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .tts-controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .tts-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tts-btn-primary {
+            background-color: var(--primary-color);
+            color: var(--bg-white);
+        }
+        
+        .tts-btn-primary:hover:not(:disabled) {
+            background-color: #0e4acc;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(22, 93, 255, 0.3);
+        }
+        
+        .tts-btn-secondary {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+        
+        .tts-btn-secondary:hover:not(:disabled) {
+            background-color: #e5e8eb;
+        }
+        
+        .tts-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .tts-status {
+            padding: 12px 20px;
+            background-color: var(--bg-light);
+            border-radius: 6px;
+            font-size: 14px;
+            color: var(--text-medium);
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .tts-status.show {
+            display: block;
+        }
+        
+        .tts-status.success {
+            background-color: #e6f7e6;
+            color: #52c41a;
+        }
+        
+        .tts-status.error {
+            background-color: #ffe6e6;
+            color: #f53f3f;
+        }
+        
+        .tts-info {
+            background-color: var(--bg-light);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        
+        .tts-info-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+        
+        body[data-lang="en"] .tts-info-title {
+            font-weight: 500;
+        }
+        
+        .tts-info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .tts-info-list li {
+            padding: 8px 0;
+            font-size: 14px;
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .tts-info-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 30px;
+            transition: color 0.3s ease;
+        }
+        
+        .back-link:hover {
+            color: #0e4acc;
+        }
+        
+        .tts-speed-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .speed-label {
+            font-size: 14px;
+            color: var(--text-dark);
+            min-width: 80px;
+        }
+        
+        .speed-slider {
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--bg-light);
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        .speed-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+        }
+        
+        .speed-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+            border: none;
+        }
+        
+        .speed-value {
+            font-size: 14px;
+            color: var(--primary-color);
+            font-weight: 600;
+            min-width: 40px;
+            text-align: right;
+        }
+        
+        @media (max-width: 768px) {
+            .tts-container {
+                padding: 80px 15px 40px;
+            }
+            
+            .tts-title {
+                font-size: 24px;
+            }
+            
+            body[data-lang="en"] .tts-title {
+                font-size: 22px;
+            }
+            
+            .tts-card {
+                padding: 25px;
+            }
+            
+            .tts-controls {
+                flex-direction: column;
+            }
+            
+            .tts-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="nav-bar" id="navBar">
+        <nav class="nav-container">
+            <div class="nav-links">
+                <a href="index.html" class="nav-link" data-cn="返回简历" data-en="Back to Resume">返回简历</a>
+            </div>
+            <div class="lang-switcher">
+                <button class="lang-btn active" data-lang="cn">中文</button>
+                <button class="lang-btn" data-lang="en">English</button>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-lang-switcher">
+                <button class="lang-btn active" data-lang="cn">中文</button>
+                <button class="lang-btn" data-lang="en">English</button>
+            </div>
+            <a href="index.html" class="mobile-nav-link" data-cn="返回简历" data-en="Back to Resume">返回简历</a>
+        </div>
+    </header>
+
+    <!-- TTS工具主容器 -->
+    <div class="tts-container">
+        <a href="index.html" class="back-link">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-cn="返回简历" data-en="Back to Resume">返回简历</span>
+        </a>
+        
+        <div class="tts-header">
+            <h1 class="tts-title" data-cn="印尼语TTS文本转语音工具" data-en="Indonesian TTS Text-to-Speech Tool">印尼语TTS文本转语音工具</h1>
+            <p class="tts-subtitle" data-cn="基于浏览器原生语音合成API，支持印尼语文本快速转换为语音" data-en="Based on browser native speech synthesis API, supports rapid conversion of Indonesian text to speech">基于浏览器原生语音合成API，支持印尼语文本快速转换为语音</p>
+        </div>
+
+        <div class="tts-card">
+            <div class="tts-input-section">
+                <label class="tts-label" for="ttsText" data-cn="输入印尼语文本" data-en="Enter Indonesian Text">输入印尼语文本</label>
+                <textarea 
+                    id="ttsText" 
+                    class="tts-textarea" 
+                    placeholder="Masukkan teks bahasa Indonesia di sini... / Enter Indonesian text here..."
+                    data-placeholder-cn="请输入要转换为语音的印尼语文本..."
+                    data-placeholder-en="Please enter Indonesian text to convert to speech..."
+                ></textarea>
+            </div>
+
+            <div class="tts-speed-control">
+                <span class="speed-label" data-cn="语速" data-en="Speed">语速</span>
+                <input 
+                    type="range" 
+                    id="speedSlider" 
+                    class="speed-slider" 
+                    min="0.5" 
+                    max="2" 
+                    step="0.1" 
+                    value="1"
+                >
+                <span class="speed-value" id="speedValue">1.0x</span>
+            </div>
+
+            <div class="tts-status" id="ttsStatus"></div>
+            
+            <div class="tts-debug" id="ttsDebug" style="display: none; margin-top: 15px; padding: 10px; background-color: #f0f0f0; border-radius: 6px; font-size: 12px; color: #666;">
+                <strong data-cn="调试信息" data-en="Debug Info">调试信息</strong>: <span id="debugText"></span>
+            </div>
+
+            <div class="tts-controls">
+                <button class="tts-btn tts-btn-primary" id="speakBtn" data-cn="播放语音" data-en="Play Speech">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 4L12 8L3 12V4Z" fill="currentColor"/>
+                    </svg>
+                    <span data-cn="播放语音" data-en="Play Speech">播放语音</span>
+                </button>
+                <button class="tts-btn tts-btn-secondary" id="testBtn" data-cn="测试语音" data-en="Test Voice" style="display: none;">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 2L10 6L14 7L10 8L8 12L6 8L2 7L6 6L8 2Z" fill="currentColor"/>
+                    </svg>
+                    <span data-cn="测试语音" data-en="Test Voice">测试语音</span>
+                </button>
+                <button class="tts-btn tts-btn-secondary" id="pauseBtn" data-cn="暂停" data-en="Pause">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="4" width="3" height="8" fill="currentColor"/>
+                        <rect x="9" y="4" width="3" height="8" fill="currentColor"/>
+                    </svg>
+                    <span data-cn="暂停" data-en="Pause">暂停</span>
+                </button>
+                <button class="tts-btn tts-btn-secondary" id="resumeBtn" data-cn="继续" data-en="Resume">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 4L12 8L3 12V4Z" fill="currentColor"/>
+                    </svg>
+                    <span data-cn="继续" data-en="Resume">继续</span>
+                </button>
+                <button class="tts-btn tts-btn-secondary" id="stopBtn" data-cn="停止" data-en="Stop">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="4" width="8" height="8" fill="currentColor"/>
+                    </svg>
+                    <span data-cn="停止" data-en="Stop">停止</span>
+                </button>
+                <button class="tts-btn tts-btn-secondary" id="clearBtn" data-cn="清空文本" data-en="Clear Text">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span data-cn="清空文本" data-en="Clear Text">清空文本</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="tts-info">
+            <h3 class="tts-info-title" data-cn="使用说明" data-en="Instructions">使用说明</h3>
+            <ul class="tts-info-list">
+                <li data-cn="在文本框中输入或粘贴印尼语文本（例如：terima kasih）" data-en="Enter or paste Indonesian text in the text box (e.g., terima kasih)">在文本框中输入或粘贴印尼语文本（例如：terima kasih）</li>
+                <li data-cn="调整语速滑块以控制语音播放速度（0.5x - 2.0x）" data-en="Adjust the speed slider to control speech playback speed (0.5x - 2.0x)">调整语速滑块以控制语音播放速度（0.5x - 2.0x）</li>
+                <li data-cn="点击"播放语音"按钮开始语音合成" data-en="Click the 'Play Speech' button to start speech synthesis">点击"播放语音"按钮开始语音合成</li>
+                <li data-cn="支持暂停、继续和停止操作" data-en="Supports pause, resume, and stop operations">支持暂停、继续和停止操作</li>
+                <li data-cn="本工具基于浏览器Web Speech API，推荐使用Chrome、Edge或Safari浏览器" data-en="This tool is based on browser Web Speech API, recommended browsers: Chrome, Edge, or Safari">本工具基于浏览器Web Speech API，推荐使用Chrome、Edge或Safari浏览器</li>
+                <li data-cn="如果无法播放，请检查浏览器控制台（F12）查看调试信息" data-en="If playback fails, check browser console (F12) for debug information">如果无法播放，请检查浏览器控制台（F12）查看调试信息</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 复制提示弹窗 -->
+    <div class="toast" id="toast"></div>
+
+    <!-- 回到顶部按钮 -->
+    <button class="back-to-top" id="backToTop" aria-label="回到顶部">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 4L4 12H8V20H16V12H20L12 4Z" fill="currentColor"/>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+    <script>
+        // ===== TTS功能实现 =====
+        let synth = window.speechSynthesis;
+        let currentUtterance = null;
+        let isPlaying = false;
+        let isPaused = false;
+        let voices = [];
+        let indonesianVoice = null;
+
+        // 检查浏览器支持
+        if (!('speechSynthesis' in window)) {
+            document.getElementById('ttsStatus').textContent = currentLang === 'cn' 
+                ? '您的浏览器不支持语音合成功能，请使用Chrome、Edge或Safari浏览器' 
+                : 'Your browser does not support speech synthesis. Please use Chrome, Edge, or Safari';
+            document.getElementById('ttsStatus').classList.add('show', 'error');
+        }
+
+        // 获取DOM元素
+        const ttsText = document.getElementById('ttsText');
+        const speakBtn = document.getElementById('speakBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resumeBtn = document.getElementById('resumeBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const speedSlider = document.getElementById('speedSlider');
+        const speedValue = document.getElementById('speedValue');
+        const ttsStatus = document.getElementById('ttsStatus');
+        const ttsDebug = document.getElementById('ttsDebug');
+        const debugText = document.getElementById('debugText');
+        const testBtn = document.getElementById('testBtn');
+
+        // 显示调试信息
+        function showDebug(message) {
+            if (debugText) {
+                debugText.textContent = message;
+                if (ttsDebug) {
+                    ttsDebug.style.display = 'block';
+                }
+            }
+            console.log('[TTS Debug]', message);
+        }
+
+        // 加载可用语音列表
+        function loadVoices() {
+            voices = synth.getVoices();
+            
+            // 查找印尼语语音
+            indonesianVoice = voices.find(voice => 
+                voice.lang === 'id-ID' || 
+                voice.lang.startsWith('id') ||
+                voice.name.toLowerCase().includes('indonesian') ||
+                voice.name.toLowerCase().includes('indonesia')
+            );
+            
+            // 如果找不到印尼语，尝试使用默认语音或第一个可用语音
+            if (!indonesianVoice && voices.length > 0) {
+                indonesianVoice = voices.find(voice => voice.lang.startsWith('id')) || voices[0];
+            }
+            
+            const voiceInfo = indonesianVoice 
+                ? `${indonesianVoice.name} (${indonesianVoice.lang})` 
+                : '未找到印尼语语音，将使用默认语音';
+            
+            showDebug(`找到 ${voices.length} 个语音，当前使用: ${voiceInfo}`);
+            console.log('可用语音列表:', voices.map(v => `${v.name} (${v.lang})`));
+            console.log('选择的印尼语语音:', indonesianVoice ? `${indonesianVoice.name} (${indonesianVoice.lang})` : '未找到');
+        }
+
+        // 语音列表可能异步加载，需要监听事件
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = loadVoices;
+        }
+        
+        // 立即尝试加载（某些浏览器可能已经加载）
+        loadVoices();
+        
+        // 延迟再次加载（确保语音已加载）
+        setTimeout(loadVoices, 500);
+        
+        // 用户交互时初始化（某些浏览器需要用户交互才能使用TTS）
+        let userInteracted = false;
+        function initOnUserInteraction() {
+            if (!userInteracted) {
+                userInteracted = true;
+                loadVoices();
+                showDebug('用户交互已检测，语音系统已初始化');
+                
+                // 隐藏测试按钮（如果存在）
+                if (testBtn) {
+                    testBtn.style.display = 'none';
+                }
+            }
+        }
+        
+        // 监听所有用户交互事件
+        ['click', 'touchstart', 'keydown'].forEach(eventType => {
+            document.addEventListener(eventType, initOnUserInteraction, { once: true });
+        });
+        
+        // 测试按钮（用于首次初始化）
+        if (testBtn) {
+            testBtn.addEventListener('click', function() {
+                initOnUserInteraction();
+                
+                // 完全停止所有播放
+                synth.cancel();
+                
+                setTimeout(() => {
+                    // 重新加载语音
+                    loadVoices();
+                    
+                    // 播放测试文本
+                    const testText = 'terima kasih';
+                    const testUtterance = new SpeechSynthesisUtterance(testText);
+                    testUtterance.lang = 'id-ID';
+                    if (indonesianVoice) {
+                        testUtterance.voice = indonesianVoice;
+                    }
+                    testUtterance.rate = 1;
+                    testUtterance.pitch = 1;
+                    testUtterance.volume = 1;
+                    
+                    testUtterance.onstart = function() {
+                        showDebug('测试语音播放成功！');
+                        showTtsStatus(currentLang === 'cn' ? '测试成功！现在可以输入文本播放了' : 'Test successful! You can now enter text to play', 'success');
+                    };
+                    
+                    testUtterance.onerror = function(event) {
+                        showDebug(`测试失败: ${event.error}`);
+                        showTtsStatus(currentLang === 'cn' 
+                            ? `测试失败: ${event.error}。请检查浏览器设置或尝试其他浏览器。` 
+                            : `Test failed: ${event.error}. Please check browser settings or try another browser.`, 'error');
+                    };
+                    
+                    synth.speak(testUtterance);
+                }, 100);
+            });
+            
+            // 如果3秒后还没有用户交互，显示测试按钮
+            setTimeout(() => {
+                if (!userInteracted && testBtn) {
+                    testBtn.style.display = 'inline-flex';
+                    showDebug('请点击"测试语音"按钮初始化语音系统');
+                }
+            }, 3000);
+        }
+
+        // 更新语速显示
+        speedSlider.addEventListener('input', function() {
+            speedValue.textContent = this.value + 'x';
+        });
+
+        // 播放语音
+        speakBtn.addEventListener('click', function() {
+            // 确保用户已交互
+            initOnUserInteraction();
+            
+            const text = ttsText.value.trim();
+            
+            if (!text) {
+                showTtsStatus(currentLang === 'cn' ? '请输入要转换的文本' : 'Please enter text to convert', 'error');
+                return;
+            }
+
+            // 完全停止所有正在进行的语音合成
+            synth.cancel();
+            
+            // 等待一小段时间确保取消操作完成
+            setTimeout(() => {
+                // 重新加载语音列表（确保最新）
+                loadVoices();
+                
+                // 重置状态
+                isPlaying = false;
+                isPaused = false;
+                
+                // 创建新的语音合成对象
+                currentUtterance = new SpeechSynthesisUtterance(text);
+                
+                // 设置语言为印尼语
+                currentUtterance.lang = 'id-ID'; // 印尼语语言代码
+                
+                // 如果找到了印尼语语音，使用它；否则使用默认语音
+                if (indonesianVoice) {
+                    currentUtterance.voice = indonesianVoice;
+                    showDebug(`使用语音: ${indonesianVoice.name} (${indonesianVoice.lang})`);
+                    console.log('使用语音:', indonesianVoice.name, indonesianVoice.lang);
+                } else {
+                    console.warn('未找到印尼语语音，使用默认语音');
+                    showDebug('未找到印尼语语音，使用浏览器默认语音');
+                    // 尝试设置语言代码，让浏览器自动选择
+                    currentUtterance.lang = 'id-ID';
+                }
+                
+                // 设置语速
+                currentUtterance.rate = parseFloat(speedSlider.value);
+                
+                // 设置音调
+                currentUtterance.pitch = 1;
+                
+                // 设置音量
+                currentUtterance.volume = 1;
+                
+                console.log('开始播放:', text);
+                console.log('语音设置:', {
+                    lang: currentUtterance.lang,
+                    voice: currentUtterance.voice ? currentUtterance.voice.name : 'default',
+                    rate: currentUtterance.rate,
+                    pitch: currentUtterance.pitch,
+                    volume: currentUtterance.volume
+                });
+
+                // 事件监听
+                currentUtterance.onstart = function() {
+                    isPlaying = true;
+                    isPaused = false;
+                    speakBtn.disabled = true;
+                    pauseBtn.disabled = false;
+                    resumeBtn.disabled = true;
+                    stopBtn.disabled = false;
+                    showTtsStatus(currentLang === 'cn' ? '正在播放语音...' : 'Playing speech...', 'success');
+                    showDebug('语音播放已开始');
+                };
+
+                currentUtterance.onend = function() {
+                    isPlaying = false;
+                    isPaused = false;
+                    speakBtn.disabled = false;
+                    pauseBtn.disabled = true;
+                    resumeBtn.disabled = true;
+                    stopBtn.disabled = false;
+                    showTtsStatus(currentLang === 'cn' ? '播放完成' : 'Playback completed', 'success');
+                    setTimeout(() => {
+                        ttsStatus.classList.remove('show');
+                    }, 2000);
+                };
+
+                currentUtterance.onerror = function(event) {
+                    isPlaying = false;
+                    isPaused = false;
+                    speakBtn.disabled = false;
+                    pauseBtn.disabled = true;
+                    resumeBtn.disabled = true;
+                    stopBtn.disabled = false;
+                    
+                    console.error('TTS错误:', event);
+                    
+                    // 根据错误类型提供不同的提示
+                    let errorMsg = '';
+                    if (event.error === 'canceled') {
+                        errorMsg = currentLang === 'cn' 
+                            ? '播放被取消。请稍等片刻后重试，或检查系统音量设置。' 
+                            : 'Playback canceled. Please wait a moment and try again, or check system volume settings.';
+                    } else if (event.error === 'not-allowed') {
+                        errorMsg = currentLang === 'cn' 
+                            ? '浏览器阻止了音频播放。请允许页面播放音频，或尝试点击页面任意位置后再试。' 
+                            : 'Browser blocked audio playback. Please allow audio playback or try clicking anywhere on the page first.';
+                    } else if (event.error === 'network') {
+                        errorMsg = currentLang === 'cn' 
+                            ? '网络错误。请检查网络连接。' 
+                            : 'Network error. Please check your internet connection.';
+                    } else {
+                        errorMsg = currentLang === 'cn' 
+                            ? `播放出错: ${event.error || '未知错误'}。请尝试使用Chrome或Edge浏览器。` 
+                            : `Playback error: ${event.error || 'Unknown error'}. Please try Chrome or Edge browser.`;
+                    }
+                    
+                    showTtsStatus(errorMsg, 'error');
+                    showDebug(`错误类型: ${event.error || 'unknown'}`);
+                };
+
+                // 开始播放
+                try {
+                    // 确保语音合成器处于就绪状态
+                    if (synth.speaking || synth.pending) {
+                        synth.cancel();
+                        setTimeout(() => {
+                            synth.speak(currentUtterance);
+                            console.log('已调用speak()方法（延迟后）');
+                        }, 100);
+                    } else {
+                        synth.speak(currentUtterance);
+                        console.log('已调用speak()方法');
+                    }
+                } catch (error) {
+                    console.error('调用speak()失败:', error);
+                    showTtsStatus(currentLang === 'cn' 
+                        ? '播放失败，请检查浏览器控制台获取详细信息' 
+                        : 'Playback failed, please check browser console for details', 'error');
+                    showDebug(`异常: ${error.message}`);
+                }
+            }, 100); // 100ms延迟确保取消操作完成
+        });
+
+        // 暂停
+        pauseBtn.addEventListener('click', function() {
+            if (isPlaying) {
+                synth.pause();
+                isPlaying = false;
+                isPaused = true;
+                pauseBtn.disabled = true;
+                resumeBtn.disabled = false;
+                showTtsStatus(currentLang === 'cn' ? '已暂停' : 'Paused', 'success');
+            }
+        });
+
+        // 继续
+        resumeBtn.addEventListener('click', function() {
+            if (isPaused) {
+                synth.resume();
+                isPlaying = true;
+                isPaused = false;
+                pauseBtn.disabled = false;
+                resumeBtn.disabled = true;
+                showTtsStatus(currentLang === 'cn' ? '继续播放' : 'Resuming...', 'success');
+            }
+        });
+
+        // 停止
+        stopBtn.addEventListener('click', function() {
+            synth.cancel();
+            // 等待取消完成
+            setTimeout(() => {
+                isPlaying = false;
+                isPaused = false;
+                speakBtn.disabled = false;
+                pauseBtn.disabled = true;
+                resumeBtn.disabled = true;
+                stopBtn.disabled = false;
+                showTtsStatus(currentLang === 'cn' ? '已停止' : 'Stopped', 'success');
+                setTimeout(() => {
+                    ttsStatus.classList.remove('show');
+                }, 2000);
+            }, 50);
+        });
+
+        // 清空文本
+        clearBtn.addEventListener('click', function() {
+            ttsText.value = '';
+            ttsText.focus();
+        });
+
+        // 显示状态消息
+        function showTtsStatus(message, type) {
+            ttsStatus.textContent = message;
+            ttsStatus.className = 'tts-status show ' + (type || '');
+        }
+
+        // 页面卸载时停止播放
+        window.addEventListener('beforeunload', function() {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+        });
+
+        // 更新placeholder文本（语言切换时）
+        function updatePlaceholder() {
+            if (currentLang === 'cn') {
+                ttsText.placeholder = ttsText.getAttribute('data-placeholder-cn');
+            } else {
+                ttsText.placeholder = ttsText.getAttribute('data-placeholder-en');
+            }
+        }
+
+        // 监听语言切换（通过监听body的data-lang属性变化）
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'data-lang') {
+                    updatePlaceholder();
+                    // 更新当前语言变量
+                    currentLang = document.body.getAttribute('data-lang') || 'cn';
+                }
+            });
+        });
+        
+        observer.observe(document.body, {
+            attributes: true,
+            attributeFilter: ['data-lang']
+        });
+        
+        // 页面加载后立即更新placeholder
+        setTimeout(updatePlaceholder, 100);
+    </script>
+</body>
+</html>
