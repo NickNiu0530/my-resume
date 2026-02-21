@@ -432,6 +432,19 @@ body[data-lang="en"] .hero-title {
 .info-value.copyable:hover {
     color: var(--primary-color);
     background-color: rgba(59, 130, 246, 0.1);
+}
+
+.info-link,
+.contact-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.info-link:hover,
+.contact-link:hover {
+    color: var(--secondary-color);
+    text-decoration: underline;
     transform: scale(1.05);
 }
 
@@ -2081,6 +2094,11 @@ body[data-lang="en"] .contact-info-title {
 .contact-icon.purple {
     background-color: #f3e8ff;
     color: #a855f7;
+}
+
+.contact-icon.github {
+    background-color: #333;
+    color: #fff;
 }
 
 .contact-item-label {
